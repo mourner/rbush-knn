@@ -3,14 +3,13 @@ import Queue from 'tinyqueue';
 export default function knn(tree, x, y, n, predicate, maxDistance) {
     let node = tree.data;
     const result = [];
-    const toBBox = tree.toBBox;
 
     const queue = new Queue(undefined, compareDist);
 
     while (node) {
         for (let i = 0; i < node.children.length; i++) {
             const child = node.children[i];
-            const dist = boxDist(x, y, node.leaf ? toBBox(child) : child);
+            const dist = boxDist(x, y, node.leaf ? tree.toBBox(child) : child);
             if (!maxDistance || dist <= maxDistance * maxDistance) {
                 queue.push({
                     node: child,
