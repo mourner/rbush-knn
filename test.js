@@ -104,3 +104,16 @@ test('find n neighbours that do satisfy a given predicate', () => {
         assert.fail('Could not find the correct item');
     }
 });
+
+test('uses the tree as the receiver of a custom toBBox', () => {
+    class PointTree extends RBush {
+        toBBox(item) {
+            const x = item[this.xKey];
+            return {minX: x, maxX: x, minY: 0, maxY: 0};
+        }
+    }
+    const tree = new PointTree();
+    tree.xKey = 'distance';
+    tree.insert({distance: 1}).insert({distance: 8});
+    assert.deepEqual(knn(tree, 7, 0, 1), [{distance: 8}]);
+});
